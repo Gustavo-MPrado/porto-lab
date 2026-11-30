@@ -1,0 +1,36 @@
+valkey:       7133 bytes/vetor | carga 32 s
+pgvector:     2731 bytes/vetor (índice) | carga + índice 111 s
+Traceback (most recent call last):
+  File "/home/ec2-user/porto-lab/lab/bench.py", line 100, in <module>
+    load()
+  File "/home/ec2-user/porto-lab/lab/bench.py", line 53, in load
+    helpers.bulk(OS, ({"_index": "bench", "_id": i, "cust": CUST[i], "embedding": v.tolist()}
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/helpers/actions.py", line 423, in bulk
+    for ok, item in streaming_bulk(client, actions, ignore_status=ignore_status, *args, **kwargs):  # type: ignore
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/helpers/actions.py", line 336, in streaming_bulk
+    for data, (ok, info) in zip(
+                            ^^^^
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/helpers/actions.py", line 272, in _process_bulk_chunk
+    yield from gen
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/helpers/actions.py", line 213, in _process_bulk_chunk_error
+    raise error
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/helpers/actions.py", line 256, in _process_bulk_chunk
+    resp = client.bulk(body="\n".join(bulk_actions) + "\n", *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/client/utils.py", line 176, in _wrapped
+    return func(*args, params=params, headers=headers, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/client/__init__.py", line 566, in bulk
+    return self.transport.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/transport.py", line 457, in perform_request
+    raise e
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/transport.py", line 418, in perform_request
+    status, headers_response, data = connection.perform_request(
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/connection/http_urllib3.py", line 308, in perform_request
+    self._raise_error(
+  File "/home/ec2-user/porto-lab/.venv/lib/python3.12/site-packages/opensearchpy/connection/base.py", line 315, in _raise_error
+    raise HTTP_EXCEPTIONS.get(status_code, TransportError)(
+opensearchpy.exceptions.TransportError: TransportError(429, 'Too Many Requests')

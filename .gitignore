@@ -1,0 +1,27 @@
+# Terraform: estado e planos têm senhas em texto puro
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log
+
+# Segredos e chaves
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Dados gerados (sintéticos e grandes)
+data/
+
+# Sistema
+Thumbs.db
+.DS_Store

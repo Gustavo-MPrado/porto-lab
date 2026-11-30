@@ -1,0 +1,13 @@
+opensearch: 50000 documentos em 132 s (memória do grafo em _plugins/_knn/stats)
+
+=== SEM filtro ===
+pgvector (iterative off)     p50   15.7 ms | p95   30.2 ms | recall@10 0.620 | resultados 10.0
+pgvector (iterative on)      p50    1.8 ms | p95    2.4 ms | recall@10 0.620 | resultados 10.0
+opensearch                   p50   32.5 ms | p95   84.9 ms | recall@10 0.965 | resultados 10.0
+valkey                       p50    1.9 ms | p95    2.1 ms | recall@10 0.410 | resultados 10.0
+
+=== COM filtro por cliente ===
+pgvector (iterative off)     p50   11.3 ms | p95   14.9 ms | recall@10 1.000 | resultados 9.3
+pgvector (iterative on)      p50    6.0 ms | p95    6.5 ms | recall@10 1.000 | resultados 9.3
+opensearch                   p50   36.1 ms | p95  206.7 ms | recall@10 1.000 | resultados 9.3
+valkey                       p50    1.3 ms | p95    1.6 ms | recall@10 1.000 | resultados 9.3

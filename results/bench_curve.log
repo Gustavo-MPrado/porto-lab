@@ -1,0 +1,18 @@
+
+=== pgvector ===
+pgvector ef=10               p50    3.8 ms | p95   12.4 ms | recall@10 0.467 | resultados 10.0
+pgvector ef=40               p50    1.8 ms | p95    5.1 ms | recall@10 0.620 | resultados 10.0
+pgvector ef=100              p50    2.3 ms | p95   11.9 ms | recall@10 0.760 | resultados 10.0
+pgvector ef=200              p50    4.1 ms | p95   11.0 ms | recall@10 0.890 | resultados 10.0
+
+=== valkey ===
+valkey ef=10                 p50    1.8 ms | p95    2.1 ms | recall@10 0.410 | resultados 10.0
+valkey ef=40                 p50    2.1 ms | p95    2.5 ms | recall@10 0.610 | resultados 10.0
+valkey ef=100                p50    2.2 ms | p95    2.7 ms | recall@10 0.820 | resultados 10.0
+valkey ef=200                p50    2.7 ms | p95    3.2 ms | recall@10 0.960 | resultados 10.0
+
+=== opensearch ===
+opensearch ef=10             p50   20.2 ms | p95   26.9 ms | recall@10 0.597 | resultados 10.0
+opensearch ef=40             p50   12.7 ms | p95   20.4 ms | recall@10 0.874 | resultados 10.0
+opensearch ef=100            p50   28.1 ms | p95   38.1 ms | recall@10 0.965 | resultados 10.0
+opensearch ef=200            p50   12.6 ms | p95   23.3 ms | recall@10 0.992 | resultados 10.0
